@@ -1,0 +1,6 @@
+# Root workspace
+.idea/
+*.iml
+.env
+
+# Per-service artifacts handled in each .gitignore

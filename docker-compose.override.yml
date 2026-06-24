@@ -1,0 +1,7 @@
+# Override for local development. Service containers will be added in Phase 2.
+# Example:
+#   identity-service:
+#     build: ./identity-service
+#     ports: ["8081:8081"]
+#     depends_on:
+#       postgres: { condition: service_healthy }
