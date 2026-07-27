@@ -111,3 +111,34 @@ Bạn có thể sử dụng các tài khoản sau trên giao diện Auth của F
 | **Student** | `student@courshare.io` | `password123` |
 | **Instructor** | `instructor@courshare.io` | `password123` |
 | **Admin** | `admin@courshare.io` | `password123` |
+
+
+cd D:\App\Code\CourShare\api-gateway
+docker build -t api-gateway .
+docker run -d -p 8080:8080 --name api-gateway-app --network courshare-network api-gateway
+
+cd D:\App\Code\CourShare\identity-service
+docker build -t identity-service .
+docker run -d -p 8081:8081 --name identity-service-app --network courshare-network identity-service
+
+cd D:\App\Code\CourShare\course-service
+docker build -t course-service .
+docker run -d -p 8082:8082 --name course-service-app --network courshare-network course-service
+
+cd D:\App\Code\CourShare\payment-service
+docker build -t payment-service .
+docker run -d -p 8083:8083 --name payment-service-app --network courshare-network payment-service
+
+cd D:\App\Code\CourShare\enrollment-service
+docker build -t enrollment-service .
+docker run -d -p 8084:8084 --name enrollment-service-app --network courshare-network enrollment-service
+
+cd D:\App\Code\CourShare\learning-service
+docker build -t learning-service .
+docker run -d -p 8085:8085 --name learning-service-app --network courshare-network learning-service
+
+cd D:\App\Code\CourShare\frontend-web
+docker build -t frontend-web .
+docker run -d -p 3000:80 --name frontend-web-app --network courshare-network frontend-web
+
+courshare-shared-db.c9ekmoesqqkt.ap-southeast-1.rds.amazonaws.com:5432
